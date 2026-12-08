@@ -657,5 +657,19 @@
             <p>&copy; 2026 Just Plumbing, Inc. All rights reserved.</p>
         </div>
     </footer>
+
+<script>
+document.addEventListener('click', function(e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (a && typeof gtag === 'function') {
+    gtag('event', 'phone_call_click', { event_category: 'lead', event_label: a.getAttribute('href') });
+  }
+});
+document.addEventListener('submit', function(e) {
+  if (e.target && e.target.tagName === 'FORM' && typeof gtag === 'function') {
+    gtag('event', 'generate_lead', { event_category: 'lead', event_label: window.location.pathname });
+  }
+});
+</script>
 </body>
 </html>
