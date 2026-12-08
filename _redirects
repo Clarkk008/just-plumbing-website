@@ -1,3 +1,29 @@
+/home/ / 301
+/home / 301
+/reviews/ / 301
+/reviews / 301
+/whole-home-repipes-denver/ /services/whole-home-repiping 301
+/whole-home-repipes-denver /services/whole-home-repiping 301
+/locations/bennett /locations/bennett-prv-rebate 301
+/locations/bennett/ /locations/bennett-prv-rebate 301
+/services/plumbing-remodel/ /services/remodels 301
+/services/sump-pump-repair-installation/ /services/ 301
+/services/toilet-repair-installation/ /services/ 301
+/services/gas-line-installation-repair/ /services/ 301
+/services/shower-bathtub-installation/ /services/ 301
+/services/water-line-repair-replacement/ /services/whole-home-repiping 301
+/blog/ /projects/ 301
+/blog/* /projects/ 301
+/service-area/westminster-co/ /locations/westminster 301
+/service-area/northglenn-co/ /locations/northglenn 301
+/service-area/lafayette-co/ /locations/lafayette 301
+/service-area/englewood-co/ /locations/englewood 301
+/service-area/broomfield-co/ /locations/broomfield 301
+/service-area/thornton-co/ /locations/thornton 301
+/service-area/denver-co/ /locations/denver 301
+/service-area/parker-co/ /locations/parker 301
+/service-area/commerce-city-co/ /locations/commerce-city 301
+/service-area/* /locations/ 301
 # ==============================================================================
 # JUST PLUMBING, INC. - NETLIFY REDIRECTS & CANONICAL ROUTING
 # ==============================================================================
