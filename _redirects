@@ -1,57 +1,67 @@
-/home/ / 301
-/home / 301
-/reviews/ / 301
-/reviews / 301
-/whole-home-repipes-denver/ /services/whole-home-repiping 301
-/whole-home-repipes-denver /services/whole-home-repiping 301
-/locations/bennett /locations/bennett-prv-rebate 301
-/locations/bennett/ /locations/bennett-prv-rebate 301
-/services/plumbing-remodel/ /services/remodels 301
-/services/sump-pump-repair-installation/ /services/ 301
-/services/toilet-repair-installation/ /services/ 301
-/services/gas-line-installation-repair/ /services/ 301
-/services/shower-bathtub-installation/ /services/ 301
-/services/water-line-repair-replacement/ /services/whole-home-repiping 301
-/blog/ /projects/ 301
-/blog/* /projects/ 301
-/service-area/westminster-co/ /locations/westminster 301
-/service-area/northglenn-co/ /locations/northglenn 301
-/service-area/lafayette-co/ /locations/lafayette 301
-/service-area/englewood-co/ /locations/englewood 301
-/service-area/broomfield-co/ /locations/broomfield 301
-/service-area/thornton-co/ /locations/thornton 301
-/service-area/denver-co/ /locations/denver 301
-/service-area/parker-co/ /locations/parker 301
-/service-area/commerce-city-co/ /locations/commerce-city 301
-/service-area/* /locations/ 301
 # ==============================================================================
 # JUST PLUMBING, INC. - NETLIFY REDIRECTS & CANONICAL ROUTING
 # ==============================================================================
 
 # ==============================================================================
-# 1. SPECIFIC 301 REDIRECTS (LEGACY PAGES & MOVED SERVICES)
+# 1. SPECIFIC 301 REDIRECTS (LEGACY PAGES, MOVED SERVICES & GA4 404 FIXES)
 # Must be at the very top so Netlify matches them before general rules
 # ==============================================================================
-# Heaters & Repiping (Handle both with and without .html)
+# Core Navigation & Legacy Contact / Quote Slugs
+/home                                 /                                       301!
+/home/                                /                                       301!
+/reviews                              /                                       301!
+/reviews/                             /                                       301!
+/contact-us                           /contact                                301!
+/contact-us/                          /contact                                301!
+/contactus                            /contact                                301!
+/contactus/                           /contact                                301!
+/contact.php                          /contact                                301!
+/get-a-quote                          /contact                                301!
+/get-a-quote/                         /contact                                301!
+/quote                                /contact                                301!
+/quote/                               /contact                                301!
+/about-us                             /about                                  301!
+/about-us/                            /about                                  301!
+/about.php                            /about                                  301!
+/jobs                                 /about                                  301!
+/jobs/                                /about                                  301!
+
+# Heaters & Repiping (Handle with and without .html / trailing slash)
 /heaters.html                         /services/water-heaters                 301!
 /heaters                              /services/water-heaters                 301!
 /repiping.html                        /services/whole-home-repiping           301!
 /repiping                             /services/whole-home-repiping           301!
+/whole-home-repipes-denver            /services/whole-home-repiping           301!
+/whole-home-repipes-denver/           /services/whole-home-repiping           301!
+/repiping-older-homes                 /services/whole-home-repiping           301!
+/repiping-older-homes/                /services/whole-home-repiping           301!
 /services/repiping                    /services/whole-home-repiping           301!
 /services/repiping/                   /services/whole-home-repiping           301!
+/services/water-line-repair-replacement  /services/whole-home-repiping        301!
+/services/water-line-repair-replacement/ /services/whole-home-repiping        301!
 
 # Renamed Services
-/services/sump-pumps                 /services/new-construction              301!
-/services/sump-pumps/                /services/new-construction              301!
+/services/sump-pumps.html             /services/new-construction              301!
+/services/sump-pumps                  /services/new-construction              301!
+/services/sump-pumps/                 /services/new-construction              301!
+/services/sump-pump-repair-installation  /services/new-construction           301!
+/services/sump-pump-repair-installation/ /services/new-construction           301!
 /services/new-construction-plumbing   /services/new-construction              301!
 /services/new-construction-plumbing/  /services/new-construction              301!
+/services/plumbing-remodel            /services/remodels                      301!
+/services/plumbing-remodel/           /services/remodels                      301!
 /services/shower-bathtub-repair       /services/remodels                      301!
 /services/shower-bathtub-repair/      /services/remodels                      301!
+/services/shower-bathtub-installation /services/remodels                      301!
+/services/shower-bathtub-installation/ /services/remodels                     301!
 /services/sink-repair-installation    /services/remodels                      301!
 /services/sink-repair-installation/   /services/remodels                      301!
-
+/services/toilet-repair-installation  /services/remodels                      301!
+/services/toilet-repair-installation/ /services/remodels                      301!
 /services/water-heater-installation   /services/water-heaters                 301!
 /services/water-heater-installation/  /services/water-heaters                 301!
+/services/gas-line-installation-repair  /services/                            301!
+/services/gas-line-installation-repair/ /services/                            301!
 /services/water-filtration-system-installation  /services/                    301!
 /services/water-filtration-system-installation/ /services/                    301!
 /services/commercial                  /commercial/                            301!
@@ -61,35 +71,62 @@
 /projects/arvada-copper-pinhole-repipe  /projects/arvada-copper-pipe-replacement  301!
 /projects/arvada-copper-pinhole-repipe/ /projects/arvada-copper-pipe-replacement  301!
 
-# Old WordPress Service-Area URLs -> New /locations/
-/service-area/arvada-co               /locations/arvada                       301!
-/service-area/arvada-co/              /locations/arvada                       301!
-/service-area/centennial-co           /locations/centennial                   301!
-/service-area/centennial-co/          /locations/centennial                   301!
-/service-area/littleton-co            /locations/littleton                    301!
-/service-area/littleton-co/           /locations/littleton                    301!
+# Legacy Location Slugs -> New /locations/
+/locations/bennett                    /locations/bennett-prv-rebate           301!
+/locations/bennett/                   /locations/bennett-prv-rebate           301!
+/greenwood-village                    /locations/greenwood-village            301!
+/greenwood-village/                   /locations/greenwood-village            301!
+/lafayette                            /locations/lafayette                    301!
+/lafayette/                           /locations/lafayette                    301!
 /aurora-co                            /locations/aurora                       301!
 /aurora-co/                           /locations/aurora                       301!
-/service-area/lakewood-co       /locations/lakewood                     301!
-/service-area/lakewood-co/       /locations/lakewood                     301!
+/service-area/arvada-co               /locations/arvada                       301!
+/service-area/arvada-co/              /locations/arvada                       301!
+/service-area/broomfield-co           /locations/broomfield                   301!
+/service-area/broomfield-co/          /locations/broomfield                   301!
+/service-area/centennial-co           /locations/centennial                   301!
+/service-area/centennial-co/          /locations/centennial                   301!
+/service-area/commerce-city-co        /locations/commerce-city                301!
+/service-area/commerce-city-co/       /locations/commerce-city                301!
+/service-area/denver-co               /locations/denver                       301!
+/service-area/denver-co/              /locations/denver                       301!
+/service-area/englewood-co            /locations/englewood                    301!
+/service-area/englewood-co/           /locations/englewood                    301!
+/service-area/lafayette-co            /locations/lafayette                    301!
+/service-area/lafayette-co/           /locations/lafayette                    301!
+/service-area/lakewood-co             /locations/lakewood                     301!
+/service-area/lakewood-co/            /locations/lakewood                     301!
+/service-area/littleton-co            /locations/littleton                    301!
+/service-area/littleton-co/           /locations/littleton                    301!
+/service-area/northglenn-co           /locations/northglenn                   301!
+/service-area/northglenn-co/          /locations/northglenn                   301!
+/service-area/parker-co               /locations/parker                       301!
+/service-area/parker-co/              /locations/parker                       301!
+/service-area/thornton-co             /locations/thornton                     301!
+/service-area/thornton-co/            /locations/thornton                     301!
+/service-area/westminster-co          /locations/westminster                  301!
+/service-area/westminster-co/         /locations/westminster                  301!
 /service-area/greeley-co              /locations/                             301!
 /service-area/greeley-co/             /locations/                             301!
 /service-area                         /locations/                             301!
 /service-area/                        /locations/                             301!
+/service-area/*                       /locations/                             301!
 
 # Old Blog Posts -> Most Relevant Live Service Pages
-/blog/can-a-sump-pump-run-continuously   /services/new-construction                 301!
-/blog/can-a-sump-pump-run-continuously/  /services/new-construction                 301!
+/blog/can-a-sump-pump-run-continuously   /services/new-construction           301!
+/blog/can-a-sump-pump-run-continuously/  /services/new-construction           301!
 /blog/why-is-my-sink-leaking-underneath  /pipe-problems/                      301!
 /blog/why-is-my-sink-leaking-underneath/ /pipe-problems/                      301!
 /blog/when-to-replace-toilets            /services/remodels                   301!
 /blog/when-to-replace-toilets/           /services/remodels                   301!
 /blog/how-long-does-gas-leak-take-to-fix /contact                             301!
 /blog/how-long-does-gas-leak-take-to-fix/ /contact                            301!
+/blog                                 /projects/                              301!
+/blog/                                /projects/                              301!
+/blog/*                               /projects/                              301!
 
 # ==============================================================================
 # 2. PERMANENTLY GONE (410 GONE)
-# Informs Googlebot these legacy files are dead so it stops recrawling them
 # ==============================================================================
 /blog/page/*                          410!
 /blog/category/*                      410!
@@ -99,12 +136,12 @@
 /wp-admin/*                           410!
 
 # ==============================================================================
-# 3. CANONICAL CLEAN URL REDIRECTS (Strip .html extensions)
+# 3. CANONICAL CLEAN URL REDIRECTS (Strip .html extensions safely)
 # ==============================================================================
-# Root level .html stripping
-/*.html                               /:splat                                 301!
-# Nested directory .html stripping (locations, services, projects, etc.)
-/*/*.html                             /:splat                                 301!
+/index.html                           /                                       301!
+/:folder/index.html                   /:folder/                               301!
+/:folder/:page.html                   /:folder/:page                          301!
+/:page.html                           /:page                                  301!
 
 # ==============================================================================
 # 4. ROOT & UTILITY PAGES (200 Rewrites)
@@ -123,74 +160,40 @@
 # ==============================================================================
 /services                             /services/index.html                     200
 /services/                            /services/index.html                     200
-/services/whole-home-repiping         /services/whole-home-repiping.html       200
-/services/whole-home-repiping/        /services/whole-home-repiping.html       200
-/services/partial-repiping            /services/partial-repiping.html          200
-/services/partial-repiping/           /services/partial-repiping.html          200
-/services/water-heaters               /services/water-heaters.html             200
-/services/water-heaters/              /services/water-heaters.html             200
-/services/remodels                    /services/remodels.html                  200
-/services/remodels/                   /services/remodels.html                  200
-/services/new-construction            /services/new-construction.html          200
-/services/new-construction/           /services/new-construction.html          200
+/services/:page                       /services/:page.html                     200
+/services/:page/                      /services/:page.html                     200
 
 # ==============================================================================
 # 6. PIPE PROBLEMS SILO (200 Rewrites)
 # ==============================================================================
 /pipe-problems                        /pipe-problems/index.html                200
 /pipe-problems/                       /pipe-problems/index.html                200
-/pipe-problems/polybutylene           /pipe-problems/polybutylene.html         200
-/pipe-problems/polybutylene/          /pipe-problems/polybutylene.html         200
-/pipe-problems/galvanized-steel       /pipe-problems/galvanized-steel.html     200
-/pipe-problems/galvanized-steel/      /pipe-problems/galvanized-steel.html     200
-/pipe-problems/kitec                  /pipe-problems/kitec.html                200
-/pipe-problems/kitec/                 /pipe-problems/kitec.html                200
-/pipe-problems/copper-pinhole-leaks   /pipe-problems/copper-pinhole-leaks.html 200
-/pipe-problems/copper-pinhole-leaks/  /pipe-problems/copper-pinhole-leaks.html 200
+/pipe-problems/:page                  /pipe-problems/:page.html                200
+/pipe-problems/:page/                 /pipe-problems/:page.html                200
 
 # ==============================================================================
 # 7. MATERIALS SILO (200 Rewrites)
 # ==============================================================================
 /materials                            /materials/index.html                    200
 /materials/                           /materials/index.html                    200
-/materials/uponor-pex-a               /materials/uponor-pex-a.html             200
-/materials/uponor-pex-a/              /materials/uponor-pex-a.html             200
-/materials/pex-a-vs-pex-b             /materials/pex-a-vs-pex-b.html           200
-/materials/pex-a-vs-pex-b/            /materials/pex-a-vs-pex-b.html           200
-/materials/type-l-copper              /materials/type-l-copper.html            200
-/materials/type-l-copper/             /materials/type-l-copper.html            200
+/materials/:page                      /materials/:page.html                    200
+/materials/:page/                     /materials/:page.html                    200
 
 # ==============================================================================
 # 8. COMMERCIAL SILO (200 Rewrites)
 # ==============================================================================
 /commercial                           /commercial/index.html                   200
 /commercial/                          /commercial/index.html                   200
-/commercial/multifamily-repiping      /commercial/multifamily-repiping.html    200
-/commercial/multifamily-repiping/     /commercial/multifamily-repiping.html    200
-/commercial/hoa-condo-repiping        /commercial/hoa-condo-repiping.html      200
-/commercial/hoa-condo-repiping/       /commercial/hoa-condo-repiping.html      200
-/commercial/commercial-repipe         /commercial/commercial-repipe.html       200
-/commercial/commercial-repipe/        /commercial/commercial-repipe.html       200
+/commercial/:page                     /commercial/:page.html                   200
+/commercial/:page/                    /commercial/:page.html                   200
 
 # ==============================================================================
 # 9. PROJECTS & CASE STUDIES SILO (200 Rewrites)
 # ==============================================================================
 /projects                             /projects/index.html                     200
 /projects/                            /projects/index.html                     200
-/projects/arvada-copper-pipe-replacement   /projects/arvada-copper-pipe-replacement.html   200
-/projects/arvada-copper-pipe-replacement/  /projects/arvada-copper-pipe-replacement.html   200
-/projects/highlands-ranch-polybutylene     /projects/highlands-ranch-polybutylene.html     200
-/projects/highlands-ranch-polybutylene/    /projects/highlands-ranch-polybutylene.html     200
-/projects/thornton-kitec-repipe            /projects/thornton-kitec-repipe.html            200
-/projects/thornton-kitec-repipe/           /projects/thornton-kitec-repipe.html            200
-/projects/golden-hoa-condo-repipe          /projects/golden-hoa-condo-repipe.html          200
-/projects/golden-hoa-condo-repipe/         /projects/golden-hoa-condo-repipe.html          200
-/projects/park-hill-denver-galvanized      /projects/park-hill-denver-galvanized.html      200
-/projects/park-hill-denver-galvanized/     /projects/park-hill-denver-galvanized.html      200
-/projects/wash-park-denver-repipe          /projects/wash-park-denver-repipe.html          200
-/projects/wash-park-denver-repipe/         /projects/wash-park-denver-repipe.html          200
-/projects/west-highland-denver-repipe      /projects/west-highland-denver-repipe.html      200
-/projects/west-highland-denver-repipe/     /projects/west-highland-denver-repipe.html      200
+/projects/:page                       /projects/:page.html                     200
+/projects/:page/                      /projects/:page.html                     200
 
 # ==============================================================================
 # 10. LOCATIONS / SERVICE AREA SILO (200 Rewrites)
@@ -204,4 +207,3 @@
 # 11. CUSTOM 404 ERROR HANDLING
 # ==============================================================================
 /*                                    /404.html                                404
-/services/sump-pumps.html /services/whole-home-repiping 301
