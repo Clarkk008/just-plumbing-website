@@ -673,5 +673,30 @@ document.addEventListener('submit', function(e) {
   }
 });
 </script>
+<!-- Phone Call Click Conversion Tracking (GA4 + Microsoft UET) -->
+<script>
+(function() {
+  if (window.__jpiTelTrackerInstalled) return;
+  window.__jpiTelTrackerInstalled = true;
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    var phoneHref = link.getAttribute('href') || '';
+    if (typeof gtag === 'function') {
+      gtag('event', 'phone_call_click', {
+        event_category: 'engagement',
+        event_label: phoneHref,
+        page_path: window.location.pathname
+      });
+    }
+    if (Array.isArray(window.uetq)) {
+      window.uetq.push('event', 'phone_call_click', {
+        event_category: 'engagement',
+        event_label: phoneHref
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
