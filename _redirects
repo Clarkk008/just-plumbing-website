@@ -136,12 +136,11 @@
 /wp-admin/*                           410!
 
 # ==============================================================================
-# 3. CANONICAL CLEAN URL REDIRECTS (Strip .html extensions safely)
+# 3. CANONICAL CLEAN URL REDIRECTS (Strip .html extensions safely via :splat)
 # ==============================================================================
 /index.html                           /                                       301!
-/:folder/index.html                   /:folder/                               301!
-/:folder/:page.html                   /:folder/:page                          301!
-/:page.html                           /:page                                  301!
+/*/index.html                         /:splat/                                301!
+/*.html                               /:splat                                 301!
 
 # ==============================================================================
 # 4. ROOT & UTILITY PAGES (200 Rewrites)
