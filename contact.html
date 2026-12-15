@@ -615,7 +615,7 @@
     <div class="top-bar">
         <div class="tagline">Licensed Master Plumbers | #PC.0003531 &amp; #MP.00600120 | Serving All Greater Denver</div>
         <div class="phone">
-            <a href="tel:+13034720833" onclick="window.uetq = window.uetq || []; window.uetq.push('event', 'call', {'event_category': 'phone'});">Call Direct: (303) 472-0833</a>
+            <a href="tel:+13034720833">Call Direct: (303) 472-0833</a>
         </div>
     </div>
 
@@ -700,7 +700,7 @@
             <p style="font-size: 1.15rem; margin-bottom: 20px;">
                 Speak directly with Master Plumber Bill Clark and Operations Director Shelly Clark. No corporate call centers, no sales markups—just honest Denver repiping solutions.
             </p>
-            <a href="tel:+13034720833" class="btn-primary" onclick="window.uetq = window.uetq || []; window.uetq.push('event', 'call', {'event_category': 'phone'});">Call (303) 472-0833</a>
+            <a href="tel:+13034720833" class="btn-primary">Call (303) 472-0833</a>
         </div>
     </section>
 
@@ -794,7 +794,7 @@
             <p style="max-width: 700px; margin: 0 auto 20px auto; font-size: 1.1rem;">
                 Rated <strong>4.7 Stars across 81 Google Reviews</strong>. Work directly with local Master Plumbers for your Denver home repiping.
             </p>
-            <a href="tel:+13034720833" class="btn-primary" onclick="window.uetq = window.uetq || []; window.uetq.push('event', 'call', {'event_category': 'phone'});">Call (303) 472-0833 Today</a>
+            <a href="tel:+13034720833" class="btn-primary">Call (303) 472-0833 Today</a>
         </section>
 
     </main>
@@ -808,7 +808,7 @@
                 <address>
                     <span>2563 15th St, Suite 216</span><br>
                     <span>Denver</span>, <span>CO</span> <span>80211</span><br>
-                    Phone: <a href="tel:+13034720833" onclick="window.uetq = window.uetq || []; window.uetq.push('event', 'call', {'event_category': 'phone'});">(303) 472-0833</a><br>
+                    Phone: <a href="tel:+13034720833">(303) 472-0833</a><br>
                     Email: <a href="mailto:JustPlumbinginc@outlook.com">JustPlumbinginc@outlook.com</a>
                 </address>
                 <p style="margin-top: 10px; font-size: 0.95rem;">
@@ -948,9 +948,9 @@ document.addEventListener('submit', function(e) {
         page_path: window.location.pathname
       });
     }
-    if (Array.isArray(window.uetq)) {
-      window.uetq.push('event', 'phone_call_click', {
-        event_category: 'engagement',
+    if (window.uetq) {
+      window.uetq.push('event', 'call', {
+        event_category: 'phone',
         event_label: phoneHref
       });
     }
