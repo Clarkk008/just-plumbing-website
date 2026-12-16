@@ -716,6 +716,83 @@
                 <p style="margin-bottom: 25px;">
                     We provide free, no-obligation evaluations for whole-home repiping, slab leak bypasses, and commercial plumbing projects across the Greater Denver Metro Area.
                 </p>
+
+                <form id="contact-estimate-form" name="contact-estimate" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display: grid; gap: 14px; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid #cbd5e0;">
+                    <input type="hidden" name="form-name" value="contact-estimate">
+                    <p style="display:none;"><label>Don’t fill this out: <input name="bot-field"></label></p>
+
+                    <div>
+                        <label for="contact-name" style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--brand-blue, #003366);">Full Name *</label>
+                        <input type="text" id="contact-name" name="name" placeholder="e.g. Jane Doe" required style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 0.95rem; background: #fff;">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                        <div>
+                            <label for="contact-phone" style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--brand-blue, #003366);">Phone Number *</label>
+                            <input type="tel" id="contact-phone" name="phone" placeholder="(303) 555-0199" required style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 0.95rem; background: #fff;">
+                        </div>
+                        <div>
+                            <label for="contact-email" style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--brand-blue, #003366);">Email Address</label>
+                            <input type="email" id="contact-email" name="email" placeholder="you@example.com" style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 0.95rem; background: #fff;">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                        <div>
+                            <label for="contact-city" style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--brand-blue, #003366);">City or Zip Code *</label>
+                            <input type="text" id="contact-city" name="city" placeholder="e.g. Denver, 80211" required style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 0.95rem; background: #fff;">
+                        </div>
+                        <div>
+                            <label for="contact-service" style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--brand-blue, #003366);">Service Needed</label>
+                            <select id="contact-service" name="service" style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 0.95rem; background: #fff;">
+                                <option value="Whole-Home Repiping">Whole-Home Repiping</option>
+                                <option value="Partial Repipe / Slab Leak Bypass">Partial Repipe / Slab Leak Bypass</option>
+                                <option value="Tankless / Water Heater Replacement">Tankless / Water Heater Replacement</option>
+                                <option value="Commercial / HOA Repiping">Commercial / HOA Repiping</option>
+                                <option value="General Plumbing / Other">General Plumbing / Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contact-notes" style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--brand-blue, #003366);">Project Details (Pipe Type, Home Size, or Urgency)</label>
+                        <textarea id="contact-notes" name="message" rows="3" placeholder="Tell us about your current pipes (polybutylene, galvanized, copper leaks) or timeline..." style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 0.95rem; background: #fff; font-family: inherit;"></textarea>
+                    </div>
+
+                    <button type="submit" style="background-color: var(--brand-red, #cf2e2e); color: white; border: none; padding: 14px 20px; font-size: 1.05rem; font-weight: 700; border-radius: 5px; cursor: pointer; width: 100%;">
+                        Request Free On-Site Estimate →
+                    </button>
+                    <div id="contact-form-status" style="display: none; padding: 12px; border-radius: 5px; background: #def7ec; color: #03543f; font-weight: 600; font-size: 0.92rem; text-align: center;">
+                        ✓ Thank you! Bill or Shelly Clark received your request and will reach out shortly.
+                    </div>
+                </form>
+                <script>
+                (function() {
+                  var form = document.getElementById('contact-estimate-form');
+                  if (!form) return;
+                  form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var data = new URLSearchParams(new FormData(form)).toString();
+                    fetch('/contact', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                      body: data
+                    }).then(function() {
+                      form.reset();
+                      document.getElementById('contact-form-status').style.display = 'block';
+                      if (typeof gtag === 'function') {
+                        gtag('event', 'generate_lead', { event_category: 'form', event_label: 'contact_estimate' });
+                      }
+                      if (window.uetq) {
+                        window.uetq.push('event', 'submit', { event_category: 'form', event_label: 'contact_estimate' });
+                      }
+                    }).catch(function() {
+                      form.submit();
+                    });
+                  });
+                })();
+                </script>
+
                 <div style="margin-bottom: 20px;">
                     <strong>Office Address:</strong><br>
                     2563 15th St, Suite 216<br>

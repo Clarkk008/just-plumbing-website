@@ -372,13 +372,13 @@ nav ul li:hover > ul.dropdown {
 
 /* === Hero Box Widening & Compact Projects Dropdown Override === */
 .hero-overlay-box {
-  max-width: 840px !important;
+  max-width: 1040px !important;
   width: 92% !important;
   padding: 2.25rem 2.5rem !important;
 }
 
 .hero-overlay-box h1 {
-  max-width: 22ch;
+  max-width: 28ch;
   margin-left: auto;
   margin-right: auto;
 }
