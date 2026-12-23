@@ -406,6 +406,8 @@
     <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
 </head>
 <body>
+<a href="#main-content" class="jp-skip-link" style="position:absolute;left:-9999px;top:0;z-index:10000;background:#1e3a8a;color:#fff;padding:10px 16px;font-weight:700;text-decoration:none;border-radius:0 0 6px 0;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to main content</a>
+
 
     <!-- Top Action Bar -->
     <div class="top-bar" role="banner">
@@ -504,7 +506,7 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main-content">
         <!-- Internal Page Header -->
         <section class="services-overview" style="background-color: var(--brand-blue); color: var(--white); padding: 60px 20px;">
             <div class="container" style="text-align: center;">
@@ -750,7 +752,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Just Plumbing, Inc. All rights reserved.</p>
+            <p>&copy; 2026 Just Plumbing, Inc. All rights reserved. &nbsp;|&nbsp; <a href="/privacy-policy" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &nbsp;|&nbsp; <a href="/accessibility" style="color:inherit;text-decoration:underline;">Accessibility</a> &nbsp;|&nbsp; <a href="/privacy-policy" onclick="localStorage.removeItem('jp_cookie_choice');" style="color:inherit;text-decoration:underline;">Cookie Preferences</a></p>
         </div>
     </footer>
 
@@ -792,5 +794,30 @@ document.addEventListener('submit', function(e) {
   });
 })();
 </script>
+
+<div id="jp-cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie notice" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.3);z-index:9999;font-size:14px;line-height:1.45;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+  <span style="flex:1;min-width:220px;">We use cookies and Google Analytics to understand traffic and improve our site. See our <a href="/privacy-policy" style="color:#93c5fd;text-decoration:underline;">Privacy &amp; Cookie Policy</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0;">
+    <button type="button" id="jp-cookie-decline" style="background:transparent;color:#e2e8f0;border:1px solid #64748b;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:13px;">Decline Analytics</button>
+    <button type="button" id="jp-cookie-accept" style="background:#2563eb;color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;">Accept</button>
+  </span>
+</div>
+<script>
+(function(){
+  var key='jp_cookie_choice';
+  var saved=null;
+  try{saved=localStorage.getItem(key);}catch(e){}
+  if(saved==='declined'){window['ga-disable-G-5ZLNWSEL2B']=true;return;}
+  if(saved==='accepted'){return;}
+  var b=document.getElementById('jp-cookie-banner');
+  if(!b){return;}
+  b.style.display='flex';
+  var acc=document.getElementById('jp-cookie-accept');
+  var dec=document.getElementById('jp-cookie-decline');
+  if(acc) acc.onclick=function(){try{localStorage.setItem(key,'accepted');}catch(e){} b.style.display='none';};
+  if(dec) dec.onclick=function(){try{localStorage.setItem(key,'declined');}catch(e){} window['ga-disable-G-5ZLNWSEL2B']=true; b.style.display='none';};
+})();
+</script>
+
 </body>
 </html>
