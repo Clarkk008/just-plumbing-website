@@ -35,6 +35,7 @@
 
     <!-- SEO & E-E-A-T Meta Tags -->
     <title>Repipe Inspections, Insurance & Code | Just Plumbing</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="description" content="Master Plumber repipe inspections (#MP.00600120), insurance underwriting certificates (#PC.0003531), and Colorado IPC plumbing code compliance.">
     <link rel="canonical" href="https://justplumbinginc.com/services/repipe-inspections-insurance-code">
 
@@ -49,7 +50,7 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     
     <!-- Preload LCP hero background image -->
-    <link rel="preload" as="image" href="../assets/images/hero-repipe-specialist.jpeg" type="image/webp">
+    <link rel="preload" as="image" href="../assets/images/hero-repipe-specialist.jpeg" type="image/jpeg">
 
     <!-- JSON-LD Schema Markup -->
     <script type="application/ld+json">
@@ -519,20 +520,6 @@
             <p>© 2026 Just Plumbing, Inc. All rights reserved. &nbsp;|&nbsp; <a href="/privacy-policy" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &nbsp;|&nbsp; <a href="/accessibility" style="color:inherit;text-decoration:underline;">Accessibility</a> &nbsp;|&nbsp; <a href="/privacy-policy" onclick="localStorage.removeItem('jp_cookie_choice');" style="color:inherit;text-decoration:underline;">Cookie Preferences</a></p>
         </div>
     </footer>
-
-<script>
-document.addEventListener('click', function(e) {
-  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-  if (a && typeof gtag === 'function') {
-    gtag('event', 'phone_call_click', { event_category: 'lead', event_label: a.getAttribute('href') });
-  }
-});
-document.addEventListener('submit', function(e) {
-  if (e.target && e.target.tagName === 'FORM' && typeof gtag === 'function') {
-    gtag('event', 'generate_lead', { event_category: 'lead', event_label: window.location.pathname });
-  }
-});
-</script>
 <!-- Phone Call Click Conversion Tracking (GA4 + Microsoft UET) -->
 <script>
 (function() {
